@@ -1,20 +1,349 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-	<title>Jcw87's Web Projects</title>
-	<meta name="description" content="Super Mario Bros (World 1) Undertale Genocide Boss Fight (Spoilers)"/>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>BadTimeSimulator - Game List</title>
+	<meta name="description" content="BadTimeSimulator Super Mario Bros (World 1) Undertale Genocide Boss Fight (Spoilers) "/>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			min-height: 100vh;
+			color: #333;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 20px;
+			display: flex;
+			gap: 20px;
+		}
+
+		.ad-left, .ad-right {
+			width: 160px;
+			background: rgba(255, 255, 255, 0.1);
+			border-radius: 8px;
+			padding: 10px;
+			min-height: 600px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: rgba(255, 255, 255, 0.6);
+			font-size: 12px;
+			text-align: center;
+		}
+
+		.main-content {
+			flex: 1;
+			background: rgba(255, 255, 255, 0.95);
+			border-radius: 16px;
+			padding: 40px;
+			box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+			backdrop-filter: blur(10px);
+		}
+
+		h1 {
+			color: #4a5568;
+			margin-bottom: 30px;
+			font-size: 2.5rem;
+			font-weight: 700;
+			text-align: center;
+			position: relative;
+		}
+
+		h1::after {
+			content: '';
+			position: absolute;
+			bottom: -10px;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 80px;
+			height: 4px;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			border-radius: 2px;
+		}
+
+		.game-section {
+			margin-bottom: 40px;
+		}
+
+		.game-list {
+			display: grid;
+			gap: 15px;
+			margin-top: 20px;
+		}
+
+		.game-link {
+			display: block;
+			padding: 20px;
+			background: linear-gradient(135deg, #f6f8fb 0%, #ffffff 100%);
+			border: 1px solid #e2e8f0;
+			border-radius: 12px;
+			text-decoration: none;
+			color: #4a5568;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.game-link::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: -100%;
+			width: 100%;
+			height: 100%;
+			background: linear-gradient(135deg, #667eea, #764ba2);
+			transition: left 0.3s ease;
+			z-index: 0;
+		}
+
+		.game-link:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+			color: #ffffff;
+		}
+
+		.game-link:hover::before {
+			left: 0;
+		}
+
+		.game-link span {
+			position: relative;
+			z-index: 1;
+		}
+
+		.game-item {
+			margin-bottom: 15px;
+		}
+
+		.sub-links {
+			margin-left: 40px;
+			margin-top: 10px;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+		}
+
+		.sub-link {
+			display: inline-flex;
+			align-items: center;
+			padding: 12px 16px;
+			background: #f1f5f9;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			text-decoration: none;
+			color: #64748b;
+			font-size: 0.9rem;
+			font-weight: 400;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		.sub-link:hover {
+			background: #ffffff;
+			border-color: #667eea;
+			color: #667eea;
+			transform: translateX(5px);
+			box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+		}
+
+		.sub-link::before {
+			content: '→';
+			margin-right: 8px;
+			font-size: 12px;
+			color: #94a3b8;
+		}
+
+		.external-links {
+			margin-top: 50px;
+			padding-top: 30px;
+			border-top: 2px solid #e2e8f0;
+		}
+
+		.external-links h2 {
+			color: #4a5568;
+			margin-bottom: 20px;
+			font-size: 1.8rem;
+			text-align: center;
+		}
+
+		.link-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 15px;
+		}
+
+		.external-link {
+			display: flex;
+			align-items: center;
+			padding: 15px;
+			background: #f8fafc;
+			border: 1px solid #e2e8f0;
+			border-radius: 8px;
+			text-decoration: none;
+			color: #64748b;
+			transition: all 0.3s ease;
+		}
+
+		.external-link:hover {
+			background: #ffffff;
+			border-color: #667eea;
+			color: #667eea;
+			transform: translateY(-1px);
+			box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+		}
+
+		.external-link::before {
+			content: '🔗';
+			margin-right: 10px;
+			font-size: 16px;
+		}
+
+		@media (max-width: 1024px) {
+			.container {
+				flex-direction: column;
+			}
+
+			.ad-left, .ad-right {
+				width: 100%;
+				min-height: 90px;
+				order: 2;
+			}
+
+			.main-content {
+				order: 1;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.main-content {
+				padding: 20px;
+			}
+
+			h1 {
+				font-size: 2rem;
+			}
+
+			.link-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
 </head>
 <body>
-	<h1>Game Clones</h1>
-	<a href="./c2-smb1/">Super Mario Bros (World 1)</a><br/>
-	<a href="./c2-sans-fight/">Undertale Genocide Boss Fight (Spoilers)</a><br/>
-	<h1>Other Projects</h1>
-	<a href="./ship-shape/">Ship Shape Anxiety Simulator</a><br/>
-	<a href="./analog-clock">Analog Clock</a><br/>
-	<a href="./c2-trace-test">Construct 2 Trace Plugin Test</a>
-	<a href="https://pan.quark.cn/s/a80bee8060e6">(capx)</a>
-	<a href="https://pan.quark.cn/s/916a25f8332f">(plugin)</a><br/>
-	<a href="./webgl"/>WebGL Test</a><br/>
+	<div class="container">
+
+			<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9215625699591661"
+     crossorigin="anonymous"></script>
+			<!-- daogithub-side-ads -->
+			<ins class="adsbygoogle"
+				style="display:block"
+				data-ad-client="ca-pub-9215625699591661"
+				data-ad-slot="1547570321"
+				data-ad-format="auto"
+				data-full-width-responsive="true"></ins>
+			<script>
+				(adsbygoogle = window.adsbygoogle || []).push({});
+			</script>
+
+		
+		<div class="main-content">
+			<h1>Bad Time Simulator</h1>
+			
+			<div class="game-section">
+				<div class="game-list">
+					<a href="https://dao24dao.github.io/c2-smb1/" class="game-link">
+						<span>🎮 Super Mario Bros (World 1)</span>
+					</a>
+					<a href="https://dao24dao.github.io/c2-sans-fight/" class="game-link">
+						<span>⚔️ Undertale Genocide Boss Fight (Spoilers)</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="game-section">
+				<h1 style="font-size: 1.8rem; margin-bottom: 20px;">Other Projects</h1>
+				<div class="game-list">
+					<a href="./ship-shape/" class="game-link">
+						<span>🚢 Ship Shape Anxiety Simulator</span>
+					</a>
+					<a href="./analog-clock" class="game-link">
+						<span>🕐 Analog Clock</span>
+					</a>
+					<div class="game-item">
+						<a href="./c2-trace-test" class="game-link">
+							<span>🔧 Construct 2 Trace Plugin Test</span>
+						</a>
+						<div class="sub-links">
+							<a href="https://pan.quark.cn/s/a80bee8060e6" class="sub-link">
+								<span>📁 Download (capx)</span>
+							</a>
+							<a href="https://pan.quark.cn/s/916a25f8332f" class="sub-link">
+								<span>🔌 Download Plunin File</span>
+							</a>
+						</div>
+					</div>
+					<a href="./webgl" class="game-link">
+						<span>🌐 WebGL Test</span>
+					</a>
+				</div>
+			</div>
+
+			<div class="external-links">
+				<h2>Friend Links</h2>
+				<div class="link-grid">
+					<a href="https://123freemovies.site" class="external-link" target="_blank">
+						123 movies free online to share and download.
+					</a>
+					<a href="https://dao24dao.github.io" class="external-link" target="_blank">
+						Dao's Blog for share AI Coding and Dev.
+					</a>
+					<!-- <a href="https://developer.mozilla.org" class="external-link" target="_blank">
+						MDN Web Docs
+					</a>
+					<a href="https://www.w3schools.com" class="external-link" target="_blank">
+						W3Schools
+					</a> -->
+				</div>
+			</div>
+		</div>
+		
+		
+	</div>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9215625699591661"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="autorelaxed"
+     data-ad-client="ca-pub-9215625699591661"
+     data-ad-slot="3317206740"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9215625699591661"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-fb+5w+4e-db+86"
+     data-ad-client="ca-pub-9215625699591661"
+     data-ad-slot="7256451750"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3RZPR8457"></script>
 	<script>
@@ -24,5 +353,6 @@
 
 	gtag('config', 'G-J3RZPR8457');
 	</script>
+	
 </body>
 </html>
